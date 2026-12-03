@@ -1,0 +1,96 @@
+import { Request, Response } from 'express';
+import httpStatus from 'http-status';
+
+import catchAsync from '../../utils/catchAsync';
+import { ComplaintServices } from './complaint.service';
+
+// 1. Student creates a complaint
+const createComplaint = catchAsync(
+  async (req: Request, res: Response) => {
+    const result = await ComplaintServices.createComplaint(
+      req.body,
+      req.user!.userId,
+    );
+
+    res.status(httpStatus.CREATED).json({
+      success: true,
+      message: 'Complaint created successfully!',
+      data: result,
+    });
+  },
+);
+
+// 2. Admin gets all complaints
+const getAllComplaints = catchAsync(
+  async (req: Request, res: Response) => {
+    const result = await ComplaintServices.getAllComplaints();
+
+    res.status(httpStatus.OK).json({
+      success: true,
+      message: 'Complaints retrieved successfully!',
+      data: result,
+    });
+  },
+);
+
+// 3. Student gets their own complaints
+const getMyComplaints = catchAsync(
+  async (req: Request, res: Response) => {
+    const result = await ComplaintServices.getMyComplaints(
+      req.user!.userId,
+    );
+
+    res.status(httpStatus.OK).json({
+      success: true,
+      message: 'My complaints retrieved successfully!',
+      data: result,
+    });
+  },
+);
+
+// 4. Admin assigns a complaint to staff
+const assignComplaint = catchAsync(
+  async (req: Request, res: Response) => {
+    const complaintId = req.params.complaintId as string;
+    const { staffId } = req.body;
+
+    const result = await ComplaintServices.assignComplaint(
+      complaintId,
+      staffId,
+    );
+
+    res.status(httpStatus.OK).json({
+      success: true,
+      message: 'Complaint assigned successfully!',
+      data: result,
+    });
+  },
+);
+
+// 5. Staff updates complaint status
+const updateComplaintStatus = catchAsync(
+  async (req: Request, res: Response) => {
+    const complaintId = req.params.complaintId as string;
+    const { status } = req.body;
+
+    const result = await ComplaintServices.updateComplaintStatus(
+      complaintId,
+      req.user!.userId,
+      status,
+    );
+
+    res.status(httpStatus.OK).json({
+      success: true,
+      message: 'Complaint status updated successfully!',
+      data: result,
+    });
+  },
+);
+
+export const ComplaintControllers = {
+  createComplaint,
+  getAllComplaints,
+  getMyComplaints,
+  assignComplaint,
+  updateComplaintStatus,
+};

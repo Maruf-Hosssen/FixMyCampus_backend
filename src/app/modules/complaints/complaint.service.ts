@@ -1,0 +1,129 @@
+
+import httpStatus from 'http-status';
+import { Complaint } from './complaint.model';
+import { TCreateComplaint } from './complaint.interface';
+import { AppError } from '../../error/appError';
+import { User } from '../user/user.model';
+import { USER_ROLE } from '../user/user.constant';
+import { COMPLAINT_STATUS } from './complaint.constant';
+
+// 1. Student creates a complaint
+const createComplaint = async (
+  payload: TCreateComplaint,
+  studentId: string,
+) => {
+  const result = await Complaint.create({
+    ...payload,
+    submittedBy: studentId,
+  });
+
+  return result;
+};
+
+// 2. Admin gets all complaints
+const getAllComplaints = async () => {
+  const result = await Complaint.find()
+    .populate('submittedBy', 'name email studentId department')
+    .populate('assignedTo', 'name email')
+    .sort({ createdAt: -1 });
+
+  return result;
+};
+
+// 3. Student gets their own complaints
+const getMyComplaints = async (studentId: string) => {
+  const result = await Complaint.find({
+    submittedBy: studentId,
+  })
+    .populate('assignedTo', 'name email')
+    .sort({ createdAt: -1 });
+
+  return result;
+};
+
+// 4. Admin assigns complaint to staff
+const assignComplaint = async (
+  complaintId: string,
+  staffId: string,
+) => {
+  const staff = await User.findOne({
+    _id: staffId,
+    role: USER_ROLE.STAFF,
+  });
+
+  if (!staff) {
+    throw new AppError(
+      httpStatus.NOT_FOUND,
+      'Staff member not found!',
+    );
+  }
+
+  const complaint = await Complaint.findById(complaintId);
+
+  if (!complaint) {
+    throw new AppError(
+      httpStatus.NOT_FOUND,
+      'Complaint not found!',
+    );
+  }
+
+  if (
+    complaint.status === COMPLAINT_STATUS.RESOLVED ||
+    complaint.status === COMPLAINT_STATUS.REJECTED
+  ) {
+    throw new AppError(
+      httpStatus.BAD_REQUEST,
+      'This complaint cannot be assigned!',
+    );
+  }
+
+  complaint.assignedTo = staff._id;
+  complaint.status = COMPLAINT_STATUS.ASSIGNED;
+
+  await complaint.save();
+
+  return complaint;
+};
+
+// 5. Staff updates complaint status
+const updateComplaintStatus = async (
+  complaintId: string,
+  staffId: string,
+  status: COMPLAINT_STATUS,
+) => {
+  const complaint = await Complaint.findOne({
+    _id: complaintId,
+    assignedTo: staffId,
+  });
+
+  if (!complaint) {
+    throw new AppError(
+      httpStatus.NOT_FOUND,
+      'Assigned complaint not found!',
+    );
+  }
+
+  if (
+    complaint.status === COMPLAINT_STATUS.RESOLVED ||
+    complaint.status === COMPLAINT_STATUS.REJECTED
+  ) {
+    throw new AppError(
+      httpStatus.BAD_REQUEST,
+      'This complaint is already closed!',
+    );
+  }
+
+  complaint.status = status;
+
+  await complaint.save();
+
+  return complaint;
+};
+
+export const ComplaintServices = {
+  createComplaint,
+  getAllComplaints,
+  getMyComplaints,
+  assignComplaint,
+  updateComplaintStatus,
+};

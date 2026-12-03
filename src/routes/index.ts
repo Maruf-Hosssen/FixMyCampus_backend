@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import { userRoute } from '../app/modules/user/user.routes'
 import { AuthRoutes } from '../app/modules/auth/auth.routes'
+import { ComplaintRoutes } from '../app/modules/complaints/complaints.route'
 
 const router = Router()
 const moduleRoutes = [
@@ -12,6 +13,10 @@ const moduleRoutes = [
     path:'/users',
     route:AuthRoutes
   },
+  {
+    path:'/complaint',
+    route:ComplaintRoutes,
+  }
 ]
 
 moduleRoutes.forEach((route) => router.use(route.path, route.route))
