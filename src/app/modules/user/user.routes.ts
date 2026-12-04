@@ -25,6 +25,20 @@ router.post(
   UserControllers.createStaff,
 )
 
+//getStaff
+
+router.get(
+  '/all-staffs',
+  auth(USER_ROLE.ADMIN),
+  UserControllers.getStaff,
+);
+
+//getStudent
+router.get('/all-students',
+  auth(USER_ROLE.ADMIN),
+  UserControllers.getStudent
+)
+
 // Create Admin
 router.post(
   '/create-admin',

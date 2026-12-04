@@ -14,7 +14,7 @@ const moduleRoutes = [
     route:AuthRoutes
   },
   {
-    path:'/complaint',
+    path:'/complaints',
     route:ComplaintRoutes,
   }
 ]

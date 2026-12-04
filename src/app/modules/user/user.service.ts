@@ -29,6 +29,13 @@ const createStudent = async (payload: ICreateStudent) => {
 
   return result
 }
+//get students
+const getStudent=async()=>{
+  const staff= await User.find({
+    role:USER_ROLE.STUDENT
+  })
+  return staff;
+}
 
 // Create Staff
 const createStaff = async (payload: ICreateStaff) => {
@@ -52,6 +59,14 @@ const createStaff = async (payload: ICreateStaff) => {
   const result = await User.create(userData)
 
   return result
+}
+
+//get staffs
+const getStaff=async()=>{
+  const staff= await User.find({
+    role:USER_ROLE.STAFF
+  })
+  return staff;
 }
 
 // Create Admin
@@ -82,4 +97,6 @@ export const UserServices = {
   createStudent,
   createStaff,
   createAdmin,
+  getStaff,
+  getStudent
 }

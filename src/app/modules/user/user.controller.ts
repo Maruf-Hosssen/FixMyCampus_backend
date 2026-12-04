@@ -28,6 +28,25 @@ const createStaff = catchAsync(async (req: Request, res: Response) => {
     data: result,
   })
 })
+//get staff
+const getStaff = catchAsync(async(req:Request,res:Response)=>{
+  const result=await UserServices.getStaff();
+  res.status(httpStatus.OK).json({
+    success: true,
+    message: 'Staff members retrieved successfully!',
+    data: result,
+  })
+})
+
+//getStudent
+const getStudent = catchAsync(async(req:Request,res:Response)=>{
+  const result=await UserServices.getStudent();
+  res.status(httpStatus.OK).json({
+    success: true,
+    message: 'Students retrieved successfully!',
+    data: result,
+  })
+})
 
 // Create Admin
 const createAdmin = catchAsync(async (req: Request, res: Response) => {
@@ -45,4 +64,6 @@ export const UserControllers = {
   createStudent,
   createStaff,
   createAdmin,
+  getStaff,
+  getStudent
 }
