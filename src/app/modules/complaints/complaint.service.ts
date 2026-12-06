@@ -120,10 +120,24 @@ const updateComplaintStatus = async (
   return complaint;
 };
 
+//staff can see his/her complaints
+const getMyAssignedComplaints = async (staffId: string) => {
+  const result = await Complaint.find({
+    assignedTo: staffId,
+  })
+    .populate('submittedBy', 'name email studentId department')
+    .populate('assignedTo', 'name email department')
+    .sort({ createdAt: -1 });
+
+  return result;
+};
+
+
 export const ComplaintServices = {
   createComplaint,
   getAllComplaints,
   getMyComplaints,
   assignComplaint,
   updateComplaintStatus,
+  getMyAssignedComplaints
 };

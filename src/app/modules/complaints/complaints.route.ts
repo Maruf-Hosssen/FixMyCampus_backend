@@ -53,5 +53,11 @@ router.patch(
   ),
   ComplaintControllers.updateComplaintStatus,
 );
+//staff can see his assigned complaints
+router.get(
+  '/my-assigned',
+  auth(USER_ROLE.STAFF),
+  ComplaintControllers.getMyAssignedComplaints,
+);
 
 export const ComplaintRoutes = router;

@@ -87,10 +87,26 @@ const updateComplaintStatus = catchAsync(
   },
 );
 
+//staff find his complaints
+const getMyAssignedComplaints = catchAsync(
+  async (req: Request, res: Response) => {
+    const result = await ComplaintServices.getMyAssignedComplaints(
+      req.user!.userId,
+    );
+
+    res.status(httpStatus.OK).json({
+      success: true,
+      message: 'Assigned complaints retrieved successfully!',
+      data: result,
+    });
+  },
+);
+
 export const ComplaintControllers = {
   createComplaint,
   getAllComplaints,
   getMyComplaints,
   assignComplaint,
   updateComplaintStatus,
+  getMyAssignedComplaints
 };
