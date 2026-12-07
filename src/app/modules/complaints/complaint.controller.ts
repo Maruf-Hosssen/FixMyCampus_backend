@@ -3,6 +3,8 @@ import httpStatus from 'http-status';
 
 import catchAsync from '../../utils/catchAsync';
 import { ComplaintServices } from './complaint.service';
+import { COMPLAINT_STATUS } from './complaint.constant';
+import { AppError } from '../../error/appError';
 
 // 1. Student creates a complaint
 const createComplaint = catchAsync(
@@ -23,7 +25,25 @@ const createComplaint = catchAsync(
 // 2. Admin gets all complaints
 const getAllComplaints = catchAsync(
   async (req: Request, res: Response) => {
-    const result = await ComplaintServices.getAllComplaints();
+    const status = req.query.status;
+
+    // Validate status
+    if (
+      status !== undefined &&
+      (typeof status !== 'string' ||
+        !Object.values(COMPLAINT_STATUS).includes(
+          status as COMPLAINT_STATUS,
+        ))
+    ) {
+      throw new AppError(
+        httpStatus.BAD_REQUEST,
+        'Invalid complaint status!',
+      );
+    }
+
+    const result = await ComplaintServices.getAllComplaints(
+      status as COMPLAINT_STATUS | undefined,
+    );
 
     res.status(httpStatus.OK).json({
       success: true,

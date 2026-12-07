@@ -21,10 +21,12 @@ const createComplaint = async (
 };
 
 // 2. Admin gets all complaints
-const getAllComplaints = async () => {
-  const result = await Complaint.find()
+const getAllComplaints = async (status?: COMPLAINT_STATUS) => {
+  const filter = status ? { status } : {};
+
+  const result = await Complaint.find(filter)
     .populate('submittedBy', 'name email studentId department')
-    .populate('assignedTo', 'name email')
+    .populate('assignedTo', 'name email department')
     .sort({ createdAt: -1 });
 
   return result;
