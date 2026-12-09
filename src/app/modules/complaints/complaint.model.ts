@@ -56,7 +56,9 @@ const complaintSchema = new Schema<IComplaint>(
       ref: 'User',
       default: null,
     },
-
+rejectedAt: {
+  type: Date,
+},
     adminNote: {
       type: String,
       trim: true,

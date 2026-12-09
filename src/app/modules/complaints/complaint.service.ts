@@ -135,11 +135,45 @@ const getMyAssignedComplaints = async (staffId: string) => {
 };
 
 
+//admin reject complaints 
+const rejectComplaint = async (
+  complaintId: string,
+  reason: string,
+) => {
+  const complaint = await Complaint.findById(complaintId);
+
+  if (!complaint) {
+    throw new AppError(
+      httpStatus.NOT_FOUND,
+      'Complaint not found!',
+    );
+  }
+
+  if (
+    complaint.status === COMPLAINT_STATUS.RESOLVED ||
+    complaint.status === COMPLAINT_STATUS.REJECTED
+  ) {
+    throw new AppError(
+      httpStatus.BAD_REQUEST,
+      'This complaint is already closed!',
+    );
+  }
+
+  complaint.status = COMPLAINT_STATUS.REJECTED;
+  complaint.adminNote = reason;
+  complaint.rejectedAt = new Date();
+
+  await complaint.save();
+
+  return complaint;
+};
+
 export const ComplaintServices = {
   createComplaint,
   getAllComplaints,
   getMyComplaints,
   assignComplaint,
   updateComplaintStatus,
-  getMyAssignedComplaints
+  getMyAssignedComplaints,
+  rejectComplaint
 };

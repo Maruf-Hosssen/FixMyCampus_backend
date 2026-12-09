@@ -60,4 +60,14 @@ router.get(
   ComplaintControllers.getMyAssignedComplaints,
 );
 
+//reject complaints
+router.patch(
+  '/:complaintId/reject',
+  auth(USER_ROLE.ADMIN),
+  validateRequest(
+    ComplaintValidation.rejectComplaintValidationSchema,
+  ),
+  ComplaintControllers.rejectComplaint,
+);
+
 export const ComplaintRoutes = router;

@@ -122,11 +122,32 @@ const getMyAssignedComplaints = catchAsync(
   },
 );
 
+
+//admin reject complaints
+const rejectComplaint = catchAsync(
+  async (req: Request, res: Response) => {
+    const complaintId = req.params.complaintId as string;
+    const { reason } = req.body;
+
+    const result = await ComplaintServices.rejectComplaint(
+      complaintId,
+      reason,
+    );
+
+    res.status(httpStatus.OK).json({
+      success: true,
+      message: 'Complaint rejected successfully!',
+      data: result,
+    });
+  },
+);
+
 export const ComplaintControllers = {
   createComplaint,
   getAllComplaints,
   getMyComplaints,
   assignComplaint,
   updateComplaintStatus,
-  getMyAssignedComplaints
+  getMyAssignedComplaints,
+  rejectComplaint
 };

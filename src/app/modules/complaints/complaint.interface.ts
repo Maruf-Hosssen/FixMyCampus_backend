@@ -21,6 +21,7 @@ export type IComplaint = {
 
   createdAt?: Date;
   updatedAt?: Date;
+  rejectedAt?: Date;
 };
 
 export type TCreateComplaint = {
@@ -43,4 +44,7 @@ export type TComplaintFilters = {
   status?: COMPLAINT_STATUS;
   category?: COMPLAINT_CATEGORY;
   priority?: COMPLAINT_PRIORITY;
+};
+export type TRejectComplaint = {
+  reason: string;
 };

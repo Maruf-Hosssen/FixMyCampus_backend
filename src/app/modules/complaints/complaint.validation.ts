@@ -31,8 +31,15 @@ const updateComplaintStatusValidationSchema = z.object({
   }),
 });
 
+const rejectComplaintValidationSchema = z.object({
+  body: z.object({
+    reason: z.string().min(5).max(500),
+  }),
+});
+
 export const ComplaintValidation = {
   createComplaintValidationSchema,
   assignComplaintValidationSchema,
   updateComplaintStatusValidationSchema,
+  rejectComplaintValidationSchema
 };
