@@ -78,7 +78,7 @@ const assignComplaint = async (
       'This complaint cannot be assigned!',
     );
   }
-
+checkComplaintClosed(complaint.status);
   complaint.assignedTo = staff._id;
   complaint.status = COMPLAINT_STATUS.ASSIGNED;
 
@@ -114,6 +114,7 @@ const updateComplaintStatus = async (
       'This complaint is already closed!',
     );
   }
+  checkComplaintClosed(complaint.status);
 
   complaint.status = status;
 
@@ -149,15 +150,8 @@ const rejectComplaint = async (
     );
   }
 
-  if (
-    complaint.status === COMPLAINT_STATUS.RESOLVED ||
-    complaint.status === COMPLAINT_STATUS.REJECTED
-  ) {
-    throw new AppError(
-      httpStatus.BAD_REQUEST,
-      'This complaint is already closed!',
-    );
-  }
+  // Prevent rejecting an already closed complaint
+  checkComplaintClosed(complaint.status);
 
   complaint.status = COMPLAINT_STATUS.REJECTED;
   complaint.adminNote = reason;
@@ -168,6 +162,19 @@ const rejectComplaint = async (
   return complaint;
 };
 
+//closed complaints cannot be update
+const checkComplaintClosed = (status: COMPLAINT_STATUS) => {
+  if (
+    status === COMPLAINT_STATUS.RESOLVED ||
+    status === COMPLAINT_STATUS.REJECTED
+  ) {
+    throw new AppError(
+      httpStatus.BAD_REQUEST,
+      'This complaint is already closed and cannot be updated!',
+    );
+  }
+};
+
 export const ComplaintServices = {
   createComplaint,
   getAllComplaints,
@@ -175,5 +182,6 @@ export const ComplaintServices = {
   assignComplaint,
   updateComplaintStatus,
   getMyAssignedComplaints,
-  rejectComplaint
+  rejectComplaint,
+  checkComplaintClosed
 };
