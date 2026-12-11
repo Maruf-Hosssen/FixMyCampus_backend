@@ -1,14 +1,12 @@
-import { USER_ROLE } from '../modules/user/user.constant';
+import { USER_ROLE } from '../../app/modules/user/user.constant';
 
-declare global {
-  namespace Express {
-    interface Request {
-      user?: {
-        userId: string;
-        email: string;
-        role: USER_ROLE;
-      };
-    }
+declare module 'express-serve-static-core' {
+  interface Request {
+    user?: {
+      userId: string;
+      email: string;
+      role: USER_ROLE;
+    };
   }
 }
 
