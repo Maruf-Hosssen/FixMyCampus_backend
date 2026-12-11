@@ -36,7 +36,11 @@ const auth = (...requiredRoles: TUserRole[]) => {
       throw new AppError(httpStatus.UNAUTHORIZED, 'You are not authorized!')
     }
 
-    req.user = decoded as JwtPayload
+    req.user = {
+  userId: user._id.toString(),
+  email: user.email,
+  role: user.role,
+};
 
     next()
   })
