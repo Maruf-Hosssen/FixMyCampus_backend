@@ -69,5 +69,11 @@ router.patch(
   ),
   ComplaintControllers.rejectComplaint,
 );
+//complaints history
+router.get(
+  '/:complaintId/history',
+  auth(USER_ROLE.ADMIN),
+  ComplaintControllers.getComplaintHistory,
+);
 
 export const ComplaintRoutes = router;

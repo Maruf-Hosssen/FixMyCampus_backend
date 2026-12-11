@@ -7,6 +7,29 @@ import {
   COMPLAINT_STATUS,
 } from './complaint.constant';
 
+const complaintHistorySchema = new Schema(
+  {
+    status: {
+      type: String,
+      enum: Object.values(COMPLAINT_STATUS),
+      required: true,
+    },
+    changedBy: {
+      type: Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
+    },
+    note: {
+      type: String,
+      trim: true,
+    },
+    changedAt: {
+      type: Date,
+      default: Date.now,
+    },
+  },
+  { _id: false },
+);
 const complaintSchema = new Schema<IComplaint>(
   {
     title: {
@@ -56,6 +79,10 @@ const complaintSchema = new Schema<IComplaint>(
       ref: 'User',
       default: null,
     },
+    statusHistory: {
+  type: [complaintHistorySchema],
+  default: [],
+},
 rejectedAt: {
   type: Date,
 },
@@ -68,6 +95,7 @@ rejectedAt: {
     timestamps: true,
   },
 );
+
 
 export const Complaint = model<IComplaint>(
   'Complaint',

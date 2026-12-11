@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { userRoute } from '../app/modules/user/user.routes'
 import { AuthRoutes } from '../app/modules/auth/auth.routes'
 import { ComplaintRoutes } from '../app/modules/complaints/complaints.route'
+import { DashboardRoutes } from '../app/modules/dashboard/dashboard.routes'
 
 const router = Router()
 const moduleRoutes = [
@@ -16,6 +17,10 @@ const moduleRoutes = [
   {
     path:'/complaints',
     route:ComplaintRoutes,
+  },
+  {
+    path:'/dashboard',
+    route:DashboardRoutes
   }
 ]
 

@@ -18,7 +18,7 @@ export type IComplaint = {
   assignedTo?: Types.ObjectId;
 
   adminNote?: string;
-
+statusHistory: TComplaintHistory[];
   createdAt?: Date;
   updatedAt?: Date;
   rejectedAt?: Date;
@@ -47,4 +47,11 @@ export type TComplaintFilters = {
 };
 export type TRejectComplaint = {
   reason: string;
+};
+
+export type TComplaintHistory = {
+  status: COMPLAINT_STATUS;
+  changedBy: Types.ObjectId;
+  note?: string;
+  changedAt: Date;
 };

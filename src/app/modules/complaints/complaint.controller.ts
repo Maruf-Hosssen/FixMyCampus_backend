@@ -72,12 +72,12 @@ const getMyComplaints = catchAsync(
 const assignComplaint = catchAsync(
   async (req: Request, res: Response) => {
     const complaintId = req.params.complaintId as string;
-    const { staffId } = req.body;
 
-    const result = await ComplaintServices.assignComplaint(
-      complaintId,
-      staffId,
-    );
+  const result = await ComplaintServices.assignComplaint(
+  complaintId,
+  req.body.staffId,
+  req.user!.userId,
+);
 
     res.status(httpStatus.OK).json({
       success: true,
@@ -127,16 +127,31 @@ const getMyAssignedComplaints = catchAsync(
 const rejectComplaint = catchAsync(
   async (req: Request, res: Response) => {
     const complaintId = req.params.complaintId as string;
-    const { reason } = req.body;
 
-    const result = await ComplaintServices.rejectComplaint(
-      complaintId,
-      reason,
-    );
-
+   const result = await ComplaintServices.rejectComplaint(
+  complaintId,
+  req.body.reason,
+  req.user!.userId,
+);
     res.status(httpStatus.OK).json({
       success: true,
       message: 'Complaint rejected successfully!',
+      data: result,
+    });
+  },
+);
+
+//get complaint history
+const getComplaintHistory = catchAsync(
+  async (req: Request, res: Response) => {
+    const complaintId = req.params.complaintId as string;
+
+    const result =
+      await ComplaintServices.getComplaintHistory(complaintId);
+
+    res.status(httpStatus.OK).json({
+      success: true,
+      message: 'Complaint history retrieved successfully!',
       data: result,
     });
   },
@@ -149,5 +164,6 @@ export const ComplaintControllers = {
   assignComplaint,
   updateComplaintStatus,
   getMyAssignedComplaints,
-  rejectComplaint
+  rejectComplaint,
+  getComplaintHistory
 };
