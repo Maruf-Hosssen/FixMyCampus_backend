@@ -27,12 +27,13 @@
     "typescript": "^7.0.2"
   },
   "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js",
-    "typecheck": "tsc --noEmit",
-    "seed:admin": "tsx src/seed.ts"
-  },
+  "dev": "tsx watch src/server.ts",
+  "build": "tsc",
+  "vercel-build": "npm run build",
+  "start": "node dist/server.js",
+  "typecheck": "tsc --noEmit",
+  "seed:admin": "tsx src/seed.ts"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",

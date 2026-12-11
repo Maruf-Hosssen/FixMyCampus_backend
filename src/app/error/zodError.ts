@@ -11,12 +11,12 @@ export type TGenericErrorResponse = {
   errorDetails: TerrorSources
 }
 const handleZodError = (err: ZodError): TGenericErrorResponse => {
-  const errorDetails: TerrorSources = err.issues.map((issue: ZodIssue) => {
-    return {
-      path: issue?.path[issue.path.length - 1],
-      message: issue?.message,
-    }
-  })
+ const errorDetails: TerrorSources = err.issues.map((issue: ZodIssue) => {
+  return {
+    path: String(issue.path[issue.path.length - 1] ?? ''),
+    message: issue.message,
+  };
+});
   const er = errorDetails.map((el) => el.message)
 
   const statusCode = 400
