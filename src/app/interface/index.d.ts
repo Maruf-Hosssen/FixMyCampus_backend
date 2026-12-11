@@ -1,13 +1,9 @@
-import { USER_ROLE } from '../../app/modules/user/user.constant';
+import { JwtPayload } from 'jsonwebtoken'
 
-declare module 'express-serve-static-core' {
-  interface Request {
-    user?: {
-      userId: string;
-      email: string;
-      role: USER_ROLE;
-    };
+declare global {
+  namespace Express {
+    interface Request {
+      user: JwtPayload
+    }
   }
 }
-
-export {};
