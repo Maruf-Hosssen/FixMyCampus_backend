@@ -15,7 +15,7 @@
   },
   "name": "fixmycampus",
   "version": "1.0.0",
-  "type": "commonjs",
+  "type": "module",
   "main": "index.js",
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",
