@@ -7,6 +7,8 @@ import { TUserRole } from '../modules/user/user.interface'
 import { User } from '../modules/user/user.model'
 import catchAsync from '../utils/catchAsync'
 import { AppError } from '../error/appError'
+import { AuthRequest } from '../modules/auth/auth.interface'
+
 
 
 const auth = (...requiredRoles: TUserRole[]) => {
@@ -36,7 +38,9 @@ const auth = (...requiredRoles: TUserRole[]) => {
       throw new AppError(httpStatus.UNAUTHORIZED, 'You are not authorized!')
     }
 
-    req.user = {
+ const authReq = req as AuthRequest;
+
+authReq.user = {
   userId: user._id.toString(),
   email: user.email,
   role: user.role,

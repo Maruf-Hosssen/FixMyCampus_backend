@@ -1,14 +1,17 @@
-import { Request, Response } from 'express';
+
+import { Response, Request } from 'express';
 import httpStatus from 'http-status';
 
 import catchAsync from '../../utils/catchAsync';
 import { ComplaintServices } from './complaint.service';
 import { COMPLAINT_STATUS } from './complaint.constant';
 import { AppError } from '../../error/appError';
+import { AuthRequest } from '../auth/auth.interface';
+
 
 // 1. Student creates a complaint
 const createComplaint = catchAsync(
-  async (req: Request, res: Response) => {
+  async (req: AuthRequest, res: Response) => {
     const result = await ComplaintServices.createComplaint(
       req.body,
       req.user!.userId,
@@ -27,7 +30,6 @@ const getAllComplaints = catchAsync(
   async (req: Request, res: Response) => {
     const status = req.query.status;
 
-    // Validate status
     if (
       status !== undefined &&
       (typeof status !== 'string' ||
@@ -55,7 +57,7 @@ const getAllComplaints = catchAsync(
 
 // 3. Student gets their own complaints
 const getMyComplaints = catchAsync(
-  async (req: Request, res: Response) => {
+  async (req: AuthRequest, res: Response) => {
     const result = await ComplaintServices.getMyComplaints(
       req.user!.userId,
     );
@@ -70,14 +72,14 @@ const getMyComplaints = catchAsync(
 
 // 4. Admin assigns a complaint to staff
 const assignComplaint = catchAsync(
-  async (req: Request, res: Response) => {
+  async (req: AuthRequest, res: Response) => {
     const complaintId = req.params.complaintId as string;
 
-  const result = await ComplaintServices.assignComplaint(
-  complaintId,
-  req.body.staffId,
-  req.user!.userId,
-);
+    const result = await ComplaintServices.assignComplaint(
+      complaintId,
+      req.body.staffId,
+      req.user!.userId,
+    );
 
     res.status(httpStatus.OK).json({
       success: true,
@@ -89,7 +91,7 @@ const assignComplaint = catchAsync(
 
 // 5. Staff updates complaint status
 const updateComplaintStatus = catchAsync(
-  async (req: Request, res: Response) => {
+  async (req: AuthRequest, res: Response) => {
     const complaintId = req.params.complaintId as string;
     const { status } = req.body;
 
@@ -107,9 +109,9 @@ const updateComplaintStatus = catchAsync(
   },
 );
 
-//staff find his complaints
+// 6. Staff finds assigned complaints
 const getMyAssignedComplaints = catchAsync(
-  async (req: Request, res: Response) => {
+  async (req: AuthRequest, res: Response) => {
     const result = await ComplaintServices.getMyAssignedComplaints(
       req.user!.userId,
     );
@@ -122,17 +124,17 @@ const getMyAssignedComplaints = catchAsync(
   },
 );
 
-
-//admin reject complaints
+// 7. Admin rejects complaints
 const rejectComplaint = catchAsync(
-  async (req: Request, res: Response) => {
+  async (req: AuthRequest, res: Response) => {
     const complaintId = req.params.complaintId as string;
 
-   const result = await ComplaintServices.rejectComplaint(
-  complaintId,
-  req.body.reason,
-  req.user!.userId,
-);
+    const result = await ComplaintServices.rejectComplaint(
+      complaintId,
+      req.body.reason,
+      req.user!.userId,
+    );
+
     res.status(httpStatus.OK).json({
       success: true,
       message: 'Complaint rejected successfully!',
@@ -141,7 +143,7 @@ const rejectComplaint = catchAsync(
   },
 );
 
-//get complaint history
+// 8. Get complaint history
 const getComplaintHistory = catchAsync(
   async (req: Request, res: Response) => {
     const complaintId = req.params.complaintId as string;
@@ -165,5 +167,5 @@ export const ComplaintControllers = {
   updateComplaintStatus,
   getMyAssignedComplaints,
   rejectComplaint,
-  getComplaintHistory
+  getComplaintHistory,
 };
