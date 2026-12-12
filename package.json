@@ -1,4 +1,21 @@
+
+
 {
+  "name": "fixmycampus",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+   "scripts": {
+  "dev": "tsx watch src/server.ts",
+  "build": "tsc",
+  "vercel-build": "npm run build",
+  "start": "node dist/server.js",
+  "typecheck": "tsc --noEmit",
+  "seed:admin": "tsx src/seed.ts"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
   "dependencies": {
     "bcrypt": "^6.0.0",
     "bcryptjs": "^3.0.3",
@@ -13,10 +30,6 @@
     "morgan": "^1.12.1",
     "zod": "^4.6.7"
   },
-  "name": "fixmycampus",
-  "version": "1.0.0",
-  "type": "module",
-  "main": "index.js",
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",
     "@types/cors": "^2.8.19",
@@ -26,17 +39,6 @@
     "@types/node": "^26.6.5",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
-  },
-  "scripts": {
-  "dev": "tsx watch src/server.ts",
-  "build": "tsc",
-  "vercel-build": "npm run build",
-  "start": "node dist/server.js",
-  "typecheck": "tsc --noEmit",
-  "seed:admin": "tsx src/seed.ts"
-},
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": ""
+  }
 }
+
