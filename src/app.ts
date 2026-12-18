@@ -1,16 +1,28 @@
 import express, { Application, Request, Response } from 'express'
 import cors from 'cors'
-// import globalErrorHandler from './app/middleware/globalErrorHandlers'
-// import { notfound } from './app/middleware/notFound'
+
 import globalErrorHandler from './app/middleware/globalErrorHandlers.js'
 import { notfound } from './app/middleware/notFound.js'
-import router from './routes'
+import router from './routes/index.js'
 
 const app: Application = express()
 
+// CORS Configuration
+const allowedOrigins = [
+  'http://localhost:5173',
+  'https://your-frontend-domain.vercel.app',
+]
+
+app.use(
+  cors({
+    origin: allowedOrigins,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  }),
+)
+
 // Middleware
 app.use(express.json())
-app.use(cors())
 
 // Routes
 app.use('/api/v1', router)
@@ -22,7 +34,7 @@ app.get('/', (req: Request, res: Response) => {
 // Not Found middleware
 app.use(notfound)
 
-// Global Error Handler (always last)
+// Global Error Handler
 app.use(globalErrorHandler)
 
 export default app
