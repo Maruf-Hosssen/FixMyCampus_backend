@@ -4,6 +4,7 @@ import cors from 'cors'
 import globalErrorHandler from './app/middleware/globalErrorHandlers.js'
 import { notfound } from './app/middleware/notFound.js'
 import router from './routes/index.js'
+import cookieParser from 'cookie-parser'
 
 const app: Application = express()
 
@@ -23,6 +24,7 @@ app.use(
 
 // Middleware
 app.use(express.json())
+app.use(cookieParser())
 
 // Routes
 app.use('/api/v1', router)

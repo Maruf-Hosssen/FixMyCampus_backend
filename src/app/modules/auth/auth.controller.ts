@@ -7,6 +7,13 @@ const loginUser = catchAsync(async (req, res) => {
   const result = await authServices.loginUser(req.body)
 
   const { accessToken, user } = result
+  res.cookie('accessToken', accessToken, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    maxAge: 60 * 60 * 1000, // 1 hour
+    path: '/',
+  })
   sendResponse(res, {
     statusCode: httpStatus.OK,
     success: true,

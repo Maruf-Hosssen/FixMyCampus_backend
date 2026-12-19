@@ -46,5 +46,16 @@ router.post(
   validateRequest(UserValidation.createAdminValidationSchema),
   UserControllers.createAdmin,
 )
+router.get(
+    '/me',
+    auth(USER_ROLE.ADMIN, USER_ROLE.STAFF, USER_ROLE.STUDENT),
+    UserControllers.getMyProfile
+)
+
+router.delete(
+  '/:id',
+  auth(USER_ROLE.ADMIN),
+  UserControllers.deleteUser,
+)
 
 export const userRoute = router

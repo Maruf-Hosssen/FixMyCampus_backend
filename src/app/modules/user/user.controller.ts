@@ -59,11 +59,38 @@ const createAdmin = catchAsync(async (req: Request, res: Response) => {
     data: result,
   })
 })
+// Get My Profile
+const getMyProfile = catchAsync(async (req: Request, res: Response) => {
+  const result = await UserServices.getMyProfile(req.user)
+
+  sendResponse(res, {
+    statusCode: httpStatus.OK,
+    success: true,
+    message: 'Profile retrieved successfully!',
+    data: result,
+  })
+})
+
+
+//delete user
+const deleteUser = catchAsync(async (req: Request, res: Response) => {
+  const { id: userId } = req.params
+  const result = await UserServices.deleteUser(userId as string)
+
+  sendResponse(res, {
+    statusCode: httpStatus.OK,
+    success: true,
+    message: 'User deleted successfully!',
+    data: result,
+  })
+})
 
 export const UserControllers = {
   createStudent,
   createStaff,
   createAdmin,
   getStaff,
-  getStudent
+  getStudent,
+  getMyProfile,
+  deleteUser
 }

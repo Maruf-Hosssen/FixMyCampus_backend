@@ -92,11 +92,39 @@ const createAdmin = async (payload: ICreateAdmin) => {
 
   return result
 }
+// Get My Profile
+const getMyProfile = async (userData: any) => {
+    const user = await User.findById(userData.userId).select(
+        '-password -__v'
+    );
+
+    
+
+    if (!user) {
+        throw new Error('User not found!');
+    }
+
+    return user;
+};
+
+
+//delete user
+const deleteUser = async (userId: string) => {
+  const user = await User.findByIdAndDelete(userId);
+
+  if (!user) {
+    throw new Error('User not found!');
+  }
+
+  return user;
+}
 
 export const UserServices = {
   createStudent,
   createStaff,
   createAdmin,
   getStaff,
-  getStudent
+  getStudent,
+  getMyProfile,
+  deleteUser
 }
