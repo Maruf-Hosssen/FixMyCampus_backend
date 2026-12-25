@@ -1,12 +1,20 @@
 
 import httpStatus from 'http-status';
 import { Complaint } from './complaint.model';
-import { TCreateComplaint } from './complaint.interface';
+import { IComplaint, TCreateComplaint } from './complaint.interface';
 import { AppError } from '../../error/appError';
 import { User } from '../user/user.model';
 import { USER_ROLE } from '../user/user.constant';
-import { COMPLAINT_STATUS } from './complaint.constant';
+import { COMPLAINT_CATEGORY, COMPLAINT_PRIORITY, COMPLAINT_STATUS } from './complaint.constant';
 import { Types } from 'mongoose';
+interface ComplaintFilters {
+  status?: COMPLAINT_STATUS;
+  category?: COMPLAINT_CATEGORY;
+  priority?: COMPLAINT_PRIORITY;
+  assignedTo?: string;
+  startDate?: string;
+  endDate?: string;
+}
 
 // 1. Student creates a complaint
 const createComplaint = async (
@@ -30,17 +38,46 @@ const createComplaint = async (
   return result;
 };
 // 2. Admin gets all complaints
-const getAllComplaints = async (status?: COMPLAINT_STATUS) => {
-  const filter = status ? { status } : {};
 
-  const result = await Complaint.find(filter)
+
+const getAllComplaints = async (filters: ComplaintFilters) => {
+  const filter: Record<string, any> = {};
+
+  if (filters.status) {
+    filter.status = filters.status;
+  }
+
+  if (filters.category) {
+    filter.category = filters.category;
+  }
+
+  if (filters.priority) {
+    filter.priority = filters.priority;
+  }
+
+  if (filters.assignedTo) {
+    filter.assignedTo = filters.assignedTo;
+  }
+
+  if (filters.startDate || filters.endDate) {
+    filter.createdAt = {};
+
+    if (filters.startDate) {
+      filter.createdAt.$gte = new Date(filters.startDate);
+    }
+
+    if (filters.endDate) {
+      const endDate = new Date(filters.endDate);
+      endDate.setHours(23, 59, 59, 999);
+      filter.createdAt.$lte = endDate;
+    }
+  }
+
+  return await Complaint.find(filter)
     .populate('submittedBy', 'name email studentId department')
     .populate('assignedTo', 'name email department')
     .sort({ createdAt: -1 });
-
-  return result;
 };
-
 // 3. Student gets their own complaints
 const getMyComplaints = async (studentId: string) => {
   const result = await Complaint.find({

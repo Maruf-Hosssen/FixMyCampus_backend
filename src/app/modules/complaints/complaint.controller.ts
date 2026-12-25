@@ -4,12 +4,13 @@ import httpStatus from 'http-status';
 
 import catchAsync from '../../utils/catchAsync';
 import { ComplaintServices } from './complaint.service';
-import { COMPLAINT_STATUS } from './complaint.constant';
+import { COMPLAINT_CATEGORY, COMPLAINT_PRIORITY, COMPLAINT_STATUS } from './complaint.constant';
 import { AppError } from '../../error/appError';
 import { AuthRequest } from '../auth/auth.interface';
 
 
 // 1. Student creates a complaint
+
 const createComplaint = catchAsync(
   async (req: AuthRequest, res: Response) => {
     const result = await ComplaintServices.createComplaint(
@@ -24,12 +25,12 @@ const createComplaint = catchAsync(
     });
   },
 );
-
-// 2. Admin gets all complaints
 const getAllComplaints = catchAsync(
   async (req: Request, res: Response) => {
-    const status = req.query.status;
+    const { status, category, priority, assignedTo, startDate, endDate } =
+      req.query;
 
+    // Validate status
     if (
       status !== undefined &&
       (typeof status !== 'string' ||
@@ -43,9 +44,42 @@ const getAllComplaints = catchAsync(
       );
     }
 
-    const result = await ComplaintServices.getAllComplaints(
-      status as COMPLAINT_STATUS | undefined,
-    );
+    // Validate category
+    if (
+      category !== undefined &&
+      (typeof category !== 'string' ||
+        !Object.values(COMPLAINT_CATEGORY).includes(
+          category as COMPLAINT_CATEGORY,
+        ))
+    ) {
+      throw new AppError(
+        httpStatus.BAD_REQUEST,
+        'Invalid complaint category!',
+      );
+    }
+
+    // Validate priority
+    if (
+      priority !== undefined &&
+      (typeof priority !== 'string' ||
+        !Object.values(COMPLAINT_PRIORITY).includes(
+          priority as COMPLAINT_PRIORITY,
+        ))
+    ) {
+      throw new AppError(
+        httpStatus.BAD_REQUEST,
+        'Invalid complaint priority!',
+      );
+    }
+
+    const result = await ComplaintServices.getAllComplaints({
+      status: status as COMPLAINT_STATUS | undefined,
+      category: category as COMPLAINT_CATEGORY | undefined,
+      priority: priority as COMPLAINT_PRIORITY | undefined,
+      assignedTo: typeof assignedTo === 'string' ? assignedTo : undefined,
+      startDate: typeof startDate === 'string' ? startDate : undefined,
+      endDate: typeof endDate === 'string' ? endDate : undefined,
+    });
 
     res.status(httpStatus.OK).json({
       success: true,

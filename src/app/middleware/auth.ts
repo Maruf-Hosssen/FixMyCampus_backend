@@ -13,7 +13,9 @@ import { AuthRequest } from '../modules/auth/auth.interface'
 
 const auth = (...requiredRoles: TUserRole[]) => {
   return catchAsync(async (req: Request, res: Response, next: NextFunction) => {
-    const token = req.cookies.authorization
+    const token =  req.cookies?.accessToken ||
+  req.headers.authorization?.split(' ')[1]
+
     // checking if the token is missing
     if (!token) {
       throw new AppError(httpStatus.UNAUTHORIZED, 'You are not authorized!')
